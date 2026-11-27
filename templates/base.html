@@ -1,0 +1,7 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart TTJ</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="{% block cls %}{% endblock %}"><canvas id="space"></canvas>
+{% block body %}{% endblock %}
+{% with m = get_flashed_messages() %}{% if m %}<div class="toast">{{ m|join(' ') }}</div>{% endif %}{% endwith %}
+<script src="{{ url_for('static', filename='cosmos.js') }}"></script></body></html>

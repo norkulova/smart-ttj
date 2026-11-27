@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% block cls %}panel{% endblock %}
+{% block body %}
+<div class="app">
+<aside><a class="logo" href="/"><b>Smart TTJ</b><small>{{ ROLES[u.role] }} paneli</small></a>
+ <a class="{{ 'act' if sec=='home' }}" href="/panel">Bosh sahifa</a>
+ {% for k,v in S.items() if k!='users' or u.role=='administrator' %}<a class="{{ 'act' if sec==k }}" href="/panel/{{k}}">{{ v[0] }}</a>{% endfor %}
+ <a class="out" href="/logout">Chiqish</a></aside>
+<main>
+{% if sec=='home' %}
+ <p class="mu">Xush kelibsiz</p><h1>Salom, {{ u.name }}! 👋</h1>
+ <div class="card big"><small>Keyingi navbatchilik</small>
+  <h2>{{ mine.date ~ ' · xona ' ~ mine.room if mine else 'Hozircha belgilanmagan' }}</h2>
+  <span class="mu">{{ 'Faqat ko‘rish huquqi' if u.role=='user' else 'To‘liq boshqaruv huquqi' }}</span></div>
+ <div class="grid">{% for k,n in stats.items() %}<a class="card" href="/panel/{{k}}"><b class="num">{{n}}</b><span class="mu">{{ S[k][0] }}</span></a>{% endfor %}</div>
+ <h3>So‘nggi bildirishnomalar</h3>
+ {% for n in notes %}<div class="card note">{{ n.text }}<small class="mu">{{ n.created }}</small></div>{% else %}<p class="mu">Hozircha xabar yo‘q.</p>{% endfor %}
+{% else %}
+ <h1>{{ S[sec][0] }}</h1>
+ {% if add %}<form class="card row" method="post" action="/panel/{{sec}}/add">
+  {% for f in add %}
+   {% if f=='role' %}<select name="role"><option value="user">Foydalanuvchi</option><option value="admin">Admin</option></select>
+   {% elif f=='body' %}<textarea name="body" placeholder="{{ L[f] }}" required></textarea>
+   {% else %}<input name="{{f}}" {{ 'type=date' if f=='date' }} {{ 'type=password' if f=='password' }} placeholder="{{ L[f] }}" {{ 'required' if f not in ('phone','username','password') }}>{% endif %}
+  {% endfor %}<button class="btn">Qo‘shish</button></form>{% endif %}
+ <div class="card scroll"><table><tr>{% for c in cols %}<th>{{ L[c] }}</th>{% endfor %}{% if edit %}<th></th>{% endif %}</tr>
+ {% for r in rows %}<tr>{% for c in cols %}<td>{% if c=='approved' %}{{ '✅ Tasdiqlangan' if r[c] else '⏳ Kutilmoqda' }}{% else %}{{ r[c] if r[c] is not none else '—' }}{% endif %}</td>{% endfor %}
+  {% if edit %}<td class="act">
+   {% if sec=='issues' %}<form method="post" action="/panel/issues/{{r.id}}/status"><select name="status" onchange="this.form.submit()">{% for s in ['Yangi','Jarayonda','Hal qilindi'] %}<option {{ 'selected' if r.status==s }}>{{s}}</option>{% endfor %}</select></form>{% endif %}
+   {% if sec=='users' and not r.approved %}<form method="post" action="/panel/users/{{r.id}}/approve"><button class="btn">Tasdiqlash</button></form>{% endif %}
+   <form method="post" action="/panel/{{sec}}/del/{{r.id}}" onsubmit="return confirm('O‘chirilsinmi?')"><button class="x">O‘chirish</button></form></td>{% endif %}</tr>
+ {% else %}<tr><td colspan="9" class="mu">Hozircha yozuv yo‘q.</td></tr>{% endfor %}</table></div>
+{% endif %}
+</main></div>
+{% endblock %}

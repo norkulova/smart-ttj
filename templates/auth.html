@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% block cls %}auth {{ 'adm' if admin }}{% endblock %}
+{% block body %}
+<main class="card auth-card">
+{% if admin %}
+ <div class="ico">🔐</div><h2>Admin <span class="grad">kirish</span></h2>
+ <div class="tabs"><a class="{{ 'on' if m!='pw' }}" href="/admin">Administrator</a><a class="{{ 'on' if m=='pw' }}" href="/admin?m=pw">Admin</a></div>
+ {% if m=='pw' %}
+ <form method="post"><input type="hidden" name="step" value="pw"><input type="hidden" name="m" value="pw">
+  <label>Login<input name="username" required autofocus></label><label>Parol<input name="password" type="password" required></label>
+  <button class="btn">Kirish →</button></form>
+ {% elif step==3 %}
+ <p class="mu">Telegram botdan kelgan 6 xonali kodni kiriting</p>
+ <form method="post"><input type="hidden" name="step" value="acode"><input name="code" inputmode="numeric" maxlength="6" placeholder="••••••" required autofocus>
+  <button class="btn">Kirish →</button></form><a class="mu link small" href="/admin">Raqamni o‘zgartirish</a>
+ {% else %}
+ <p class="mu">Administrator telefon raqami</p>
+ <form method="post"><input type="hidden" name="step" value="aphone"><input name="phone" placeholder="+998901234567" required autofocus>
+  <button class="btn">Kod yuborish →</button></form>
+ {% endif %}
+ <p><a class="mu link" href="/">← Bosh sahifa</a></p>
+{% else %}
+ <ol class="steps"><li class="{{ 'on' if step==1 else 'done' }}">Telefon</li><li class="{{ 'done' if step==3 }}">Telegram</li><li class="{{ 'on' if step==3 }}">Kod</li></ol>
+ <h2>Kirish</h2>
+ {% if step==1 %}<p class="mu">Telefon raqamingizni kiriting</p>
+ <form method="post"><input type="hidden" name="step" value="phone"><input name="phone" placeholder="+998901234567" required autofocus>
+ <button class="btn teal">Davom etish →</button></form>
+ <p class="mu small">Birinchi martami? Telegram botga raqamingizni yuboring, administrator tasdiqlagach kira olasiz.</p>
+ {% if bot_user %}<a class="btn ghost" href="https://t.me/{{ bot_user }}">Telegram botni ochish</a>{% endif %}
+ {% else %}<p class="mu">Telegram botdan kelgan 6 xonali kodni kiriting</p>
+ <form method="post"><input type="hidden" name="step" value="code"><input name="code" inputmode="numeric" maxlength="6" placeholder="••••••" required autofocus>
+ <button class="btn teal">Kirish →</button></form><a class="mu link small" href="/login">Raqamni o‘zgartirish</a>{% endif %}
+ <p class="mu small">Admin sifatida kirish? <a class="link" href="/admin">Admin panel</a></p>
+{% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block cls %}home{% endblock %}
+{% block body %}
+<header class="nav"><a class="logo" href="/"><b>Smart TTJ</b><small>Aqlli yotoqxona</small></a>
+<nav><a href="#imkon">Imkoniyatlar</a><a class="btn ghost" href="/login">Kirish ↗</a></nav></header>
+<section class="hero">
+ <div><h1>Yotoqxona hayoti <span class="grad">tartibda</span> va shaffof.</h1>
+  <p>Navbatchilik, jarimalar, murojaatlar, tadbirlar va bildirishnomalar — bitta panelda. Kirish Telegram bot orqali.</p>
+  <a class="btn" href="/login">Kirish ↗</a></div>
+ <div class="art">
+  <svg viewBox="0 0 320 380" role="img" aria-label="Yotoqxona binosi">
+   <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c1d95"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient></defs>
+   <circle cx="250" cy="60" r="26" fill="#c4b5fd" opacity=".9"/><circle cx="262" cy="52" r="24" fill="#12102e"/>
+   <rect x="50" y="110" width="220" height="230" rx="10" fill="url(#g)" stroke="#6d5bd0"/>
+   <rect x="130" y="290" width="60" height="50" rx="6" fill="#2dd4bf"/>
+   <g fill="#fde68a">
+    <rect x="75" y="135" width="30" height="30" rx="4"/><rect x="145" y="135" width="30" height="30" rx="4" fill="#3b3470"/><rect x="215" y="135" width="30" height="30" rx="4"/>
+    <rect x="75" y="195" width="30" height="30" rx="4" fill="#3b3470"/><rect x="145" y="195" width="30" height="30" rx="4"/><rect x="215" y="195" width="30" height="30" rx="4" fill="#3b3470"/>
+    <rect x="75" y="250" width="30" height="30" rx="4"/><rect x="215" y="250" width="30" height="30" rx="4"/></g>
+   <path d="M40 110 L160 50 L280 110Z" fill="#7c3aed"/></svg>
+  <span class="tag">3 ta panel · SQLite · Telegram</span></div>
+</section>
+<section id="imkon" class="chips"><span>Navbatchilik</span><span>Jarimalar</span><span>Murojaatlar</span><span>Tadbirlar</span><span>Bildirishnomalar</span></section>
+{% endblock %}
